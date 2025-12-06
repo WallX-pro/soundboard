@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Soundboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1 class="title">🎧 Modern Soundboard</h1>
+
+  <div class="soundboard">
+    <button class="sound-btn" data-sound="dog">
+      <span>🐶</span> Dog
+    </button>
+
+    <button class="sound-btn" data-sound="clap">
+      <span>👏</span> Clap
+    </button>
+
+    <button class="sound-btn" data-sound="pop">
+      <span>🫧</span> Pop
+    </button>
+
+    <button class="sound-btn" data-sound="laugh">
+      <span>😂</span> Laugh
+    </button>
+  </div>
+
+  <div class="controls">
+    <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+    <button id="muteBtn">Mute</button>
+  </div>
+
+  <script>
+
+    // Load sounds
+const sounds = {
+  dog: new Audio("bark.mp3"),
+  clap: new Audio("clap.mp3"), 
+  pop: new Audio("pop.mp3"),
+  laugh: new Audio("laugh.mp3")
+};
+
+let globalVolume = 1;
+let isMuted = false;
+
+// Play sound
+document.querySelectorAll(".sound-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.dataset.sound;
+    const audio = sounds[key];
+
+    audio.currentTime = 0;
+    audio.volume = isMuted ? 0 : globalVolume;
+    audio.play();
+  });
+});
+
+// Volume control
+document.getElementById("volume").addEventListener("input", (e) => {
+  globalVolume = e.target.value;
+});
+
+// Mute
+document.getElementById("muteBtn").addEventListener("click", () => {
+  isMuted = !isMuted;
+  document.getElementById("muteBtn").textContent = isMuted ? "Unmute" : "Mute";
+});
+
+  </script>
+</body>
+
+</html>
